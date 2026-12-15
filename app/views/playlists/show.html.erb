@@ -1,0 +1,46 @@
+<% content_for :title, "#{@playlist.name} — Кадр+" %>
+
+<section class="playlists-page">
+  <%= link_to "← К подборкам", playlists_path, class: "title-back-link" %>
+
+  <div class="section-title-row">
+    <div>
+      <p class="section-kicker">ВАША ПОДБОРКА · <%= @playlist_items.size %> ЗАПИСЕЙ</p>
+      <h1><%= @playlist.name %><span class="title-period">.</span></h1>
+    </div>
+  </div>
+
+  <div class="playlist-form-card">
+    <h2>Добавить фильм или сериал</h2>
+    <% if @available_titles.any? %>
+      <%= form_with url: playlist_playlist_items_path(@playlist), class: "playlist-create-form" do |form| %>
+        <%= form.label :title_id, "Запись каталога" %>
+        <div class="playlist-create-fields">
+          <%= form.collection_select :title_id, @available_titles, :id, :name, {}, required: true %>
+          <%= form.submit "Добавить", class: "button" %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="playlist-empty">Все фильмы и сериалы каталога уже добавлены.</p>
+    <% end %>
+  </div>
+
+  <div class="playlist-title-list">
+    <% @playlist_items.each do |item| %>
+      <article class="playlist-title-row">
+        <div>
+          <span class="admin-title-kind"><%= item.title.kind %> · <%= item.title.release_year %></span>
+          <h2><%= item.title.name %></h2>
+          <p><%= item.title.genres.order(:name).map(&:name).join(", ") %></p>
+        </div>
+        <div class="playlist-title-actions">
+          <%= link_to "Открыть", title_path(item.title), class: "button button-outline", data: { turbo_frame: "_top" } %>
+          <%= button_to "Убрать", playlist_playlist_item_path(@playlist, item), method: :delete, class: "button button-outline" %>
+        </div>
+      </article>
+    <% end %>
+    <% if @playlist_items.empty? %>
+      <p class="playlist-empty">В подборке пока нет записей. Добавьте первый фильм или сериал выше.</p>
+    <% end %>
+  </div>
+</section>

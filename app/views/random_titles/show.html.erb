@@ -1,0 +1,46 @@
+<% content_for :title, "Что посмотреть сегодня? — Кадр+" %>
+
+<section class="random-picker-page">
+  <div class="random-picker-heading">
+    <p class="section-kicker">МЕНЬШЕ ВЫБОРА — БОЛЬШЕ КИНО</p>
+    <h1>Что посмотрим<br>сегодня<span class="title-period">?</span></h1>
+    <p>Подберём случайный фильм или сериал, который вы ещё не отмечали просмотренным.</p>
+  </div>
+
+  <div class="random-picker-controls">
+    <%= form_with url: random_title_path, method: :get, class: "random-picker-form" do |form| %>
+      <div>
+        <%= form.label :kind, "Выбрать из" %>
+        <%= form.select :kind, options_for_select([["Фильмы и сериалы", "Все"], ["Фильмов", "Фильм"], ["Сериалов", "Сериал"]], @kind) %>
+      </div>
+      <%= form.submit "Подобрать на вечер", class: "button random-picker-submit" %>
+    <% end %>
+  </div>
+
+  <% if @title %>
+    <article class="random-result-card">
+      <div class="random-result-poster">
+        <img src="<%= @title.poster_url %>" alt="Постер: <%= @title.name %>" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=85'">
+        <span class="poster-type"><%= @title.kind %></span>
+        <span class="poster-score"><span aria-hidden="true">★</span> <%= number_with_precision(@title.rating, precision: 1) %></span>
+      </div>
+      <div class="random-result-copy">
+        <p class="section-kicker">СЕГОДНЯ В ВАШЕЙ ПРОГРАММЕ · <%= @title.release_year %></p>
+        <h2><%= @title.name %></h2>
+        <p class="random-result-genres"><%= @title.genres.order(:name).map(&:name).join(" · ") %></p>
+        <p class="random-result-description"><%= @title.description %></p>
+        <div class="random-result-actions">
+          <%= link_to "Подробнее", title_path(@title), class: "button button-outline" %>
+          <%= button_to "Уже просмотрено", title_watched_title_path(@title), method: :post, class: "button button-watched" %>
+        </div>
+      </div>
+    </article>
+  <% else %>
+    <div class="random-empty-state">
+      <span aria-hidden="true">✦</span>
+      <h2>Пока выбирать не из чего</h2>
+      <p>Все подходящие записи отмечены просмотренными. Снимите отметку с фильма или сериала, чтобы он снова попал в подборку.</p>
+      <%= link_to "Открыть каталог", root_path, class: "button button-outline" %>
+    </div>
+  <% end %>
+</section>

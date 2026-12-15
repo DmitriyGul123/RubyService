@@ -4,6 +4,10 @@ class Title < ApplicationRecord
   has_many :title_genres, dependent: :destroy
   has_many :genres, through: :title_genres
   has_many :reviews, dependent: :destroy
+  has_many :playlist_items, dependent: :destroy
+  has_many :playlists, through: :playlist_items
+  has_many :watched_title_records, class_name: "WatchedTitle", dependent: :destroy
+  has_many :viewers, through: :watched_title_records, source: :user
 
   validates :name, presence: true, uniqueness: { scope: :kind, case_sensitive: false }
   validates :kind, inclusion: { in: KINDS }

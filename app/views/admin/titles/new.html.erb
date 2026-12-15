@@ -1,0 +1,8 @@
+<% content_for :title, "Новая запись — Кадр+" %>
+
+<section class="admin-page admin-form-page">
+  <%= link_to "← К каталогу", admin_titles_path, class: "title-back-link" %>
+  <p class="section-kicker">АДМИНИСТРИРОВАНИЕ</p>
+  <h1>Добавить фильм или сериал<span class="title-period">.</span></h1>
+  <%= render "form", title: @title %>
+</section>

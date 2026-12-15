@@ -7,3 +7,9 @@ second_user:
   username: second_user
   email: second@example.com
   password_digest: <%= BCrypt::Password.create("password123") %>
+
+admin_user:
+  username: catalog_admin
+  email: admin@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  admin: true

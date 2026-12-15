@@ -18,6 +18,16 @@
       </p>
       <h2>Описание</h2>
       <p class="title-description"><%= @title.description %></p>
+      <% if current_user && WatchedTitle::CONTENT_KINDS.include?(@title.kind) %>
+        <div class="watched-control">
+          <% if @watched %>
+            <span class="watched-badge">✓ Уже просмотрено</span>
+            <%= button_to "Вернуть в случайный выбор", title_watched_title_path(@title), method: :delete, class: "button button-outline" %>
+          <% else %>
+            <%= button_to "Уже просмотрено", title_watched_title_path(@title), method: :post, class: "button button-outline" %>
+          <% end %>
+        </div>
+      <% end %>
       <%= link_to "К отзывам", "#reviews", class: "text-link" %>
     </div>
   </section>

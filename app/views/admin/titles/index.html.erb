@@ -1,0 +1,28 @@
+<% content_for :title, "Управление каталогом — Кадр+" %>
+
+<section class="admin-page">
+  <div class="section-title-row">
+    <div>
+      <p class="section-kicker">АДМИНИСТРИРОВАНИЕ</p>
+      <h1>Каталог фильмов и сериалов<span class="title-period">.</span></h1>
+    </div>
+    <%= link_to "Добавить запись", new_admin_title_path, class: "button" %>
+  </div>
+
+  <% if @titles.any? %>
+    <div class="admin-title-list">
+      <% @titles.each do |title| %>
+        <article class="admin-title-row">
+          <div>
+            <span class="admin-title-kind"><%= title.kind %> · <%= title.release_year %></span>
+            <h2><%= title.name %></h2>
+            <p><%= title.genres.order(:name).map(&:name).join(", ") %></p>
+          </div>
+          <%= link_to "Открыть", title_path(title), class: "button button-outline", data: { turbo_frame: "_top" } %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="admin-empty">В каталоге пока нет фильмов и сериалов.</p>
+  <% end %>
+</section>

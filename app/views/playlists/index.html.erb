@@ -1,0 +1,44 @@
+<% content_for :title, "Мои подборки — Кадр+" %>
+
+<section class="playlists-page">
+  <div class="section-title-row">
+    <div>
+      <p class="section-kicker">ВАША КОЛЛЕКЦИЯ</p>
+      <h1>Мои подборки<span class="title-period">.</span></h1>
+    </div>
+  </div>
+
+  <div class="playlist-form-card">
+    <h2>Создать подборку</h2>
+    <%= form_with model: @playlist, class: "playlist-create-form" do |form| %>
+      <% if @playlist.errors.any? %>
+        <div class="form-errors">
+          <% @playlist.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+      <%= form.label :name, "Название подборки" %>
+      <div class="playlist-create-fields">
+        <%= form.text_field :name, required: true, maxlength: 80, placeholder: "Например, «На выходные»" %>
+        <%= form.submit "Создать", class: "button" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="playlist-list">
+    <% @playlists.each do |playlist| %>
+      <%= link_to playlist_path(playlist), class: "playlist-card" do %>
+        <span class="playlist-card-icon" aria-hidden="true">▤</span>
+        <span class="playlist-card-info">
+          <strong><%= playlist.name %></strong>
+          <span><%= playlist.titles.size %> записей</span>
+        </span>
+        <span class="playlist-card-arrow" aria-hidden="true">→</span>
+      <% end %>
+    <% end %>
+    <% if @playlists.empty? %>
+      <p class="playlist-empty">Пока нет подборок. Создайте первую и добавьте в неё фильмы или сериалы.</p>
+    <% end %>
+  </div>
+</section>
